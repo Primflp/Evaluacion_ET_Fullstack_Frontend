@@ -1,5 +1,5 @@
 body.nosotros{
-    background-image: url(../../assets/img/FondoCafe.png);
+    background-image: url(../../assets/img/fondo-nosotros.png);
     background-repeat: no-repeat;
     background-size: cover;
     background-position: center;
@@ -14,8 +14,7 @@ body.nosotros{
 }
 
 .background__img{
-    width: 400px; 
-    height: 400px;
+    height: auto;
 }
 
 .background__logo-container{

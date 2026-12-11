@@ -1,11 +1,11 @@
 import { useEffect } from "react";
 
-import './blogs.css'
+import '../blogs.css'
 
-import Blog1 from '../../assets/img/blog-armado-pc.png'
+import Articulo1_img from '../../../assets/img/blog-armado-pc.png'
 import { Link } from "react-router-dom";
 
-function Blogs(){
+function Articulo1(){
 
     useEffect(() => {
         document.body.classList.add('blogs');
@@ -17,7 +17,7 @@ function Blogs(){
 
     return(
         <>
-        {/* Receta destacada */}
+        {/* Blogs */}
         <div className="container mt-5 mb-5">
             <div className="route-container-grid">
                 <Link as={Link} to="/blogs">Blogs</Link>
@@ -27,7 +27,7 @@ function Blogs(){
             <div className="row">
                 <div className="col-lg-12">
                     <div className="featured-post">
-                            <img src={Blog1} alt="" className="img-blog-1"/>
+                            <img src={Articulo1_img} alt="" className="img-blog-1"/>
                             <h3>Cómo elegir las piezas ideales para armar tu PC sin errores de compatibilidad.</h3>
                             <p className="mt-4"></p>
                             <p className="text-divider">
@@ -76,4 +76,4 @@ function Blogs(){
     );
 }
 
-export default Blogs;
+export default Articulo1;

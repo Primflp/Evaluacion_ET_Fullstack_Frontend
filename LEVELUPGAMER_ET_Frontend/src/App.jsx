@@ -14,6 +14,8 @@ import Register from './pages/register/register'
 import Login from './pages/login/login'
 import Nosotros from './pages/nosotros/nosotros'
 import Blogs from './pages/blogs/blogs'
+import Articulo1 from './pages/blogs/articulos/Articulo1'
+import Articulo2 from './pages/blogs/articulos/Articulo2'
 import Contacto from './pages/contacto/contacto'
 import Productos from './pages/productos/productos'
 import Detalle from './pages/productos/detalleProductos/detalle'
@@ -46,6 +48,8 @@ function App() {
         <Route path="/login" element={<Login/>} />
         <Route path="/nosotros" element={<Nosotros/>} />
         <Route path="/blogs" element={<Blogs/>} />
+        <Route path="/blogs/articulo1" element={<Articulo1/>} />
+        <Route path="/blogs/articulo2" element={<Articulo2/>} />
         <Route path="/contacto" element={<Contacto/>} />
         <Route path="/productos" element={<Productos/>} />
         <Route path="/carrito" element={<Carrito/>} />

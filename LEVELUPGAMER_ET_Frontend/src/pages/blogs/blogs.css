@@ -6,7 +6,6 @@ body.blogs{
     text-align: justify;
     color: white;
     text-underline-offset: 2px;
-    line-height: 1.8;
 }
 
 .fuzzy-bubbles-regular {
@@ -99,4 +98,45 @@ body.blogs{
   float: right;
   width: 40%;
   margin-left: 2rem;
+  margin-bottom: 1rem;
+}
+
+.blog-article-selector {
+  background-color: rgb(2, 15, 41);
+  padding: 40px;
+  border-radius: 10px;
+  border: solid rgb(0, 232, 254) 1px;
+  overflow: hidden;
+
+  display: flex;
+  flex-direction: row;
+}
+
+  .blog-article-selector img {
+    max-width: 300px;
+    border-radius: 10px;
+    height: auto;
+  }
+  
+  .blog-article-selector h3 {
+    margin-left: 24px;
+    margin-bottom: 20px;
+  }
+
+  .blog-article-selector p {
+    margin-left: 24px;
+  }
+
+.blog-link__text {
+  text-decoration: none;
+  color: inherit;
+}
+
+.blog-link__text:hover {
+    color: aqua;
+  }
+
+.blog-title-content-container {
+  display: flex;
+  flex-direction: column;
 }

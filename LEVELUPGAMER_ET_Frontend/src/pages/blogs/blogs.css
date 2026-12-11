@@ -1,0 +1,102 @@
+body.blogs{
+    background-color: rgb(2, 15, 41);
+    margin: 0;
+    height: 100vh;
+    font-family: "Semi Coder", "Segoe UI", "Trebuchet MS", sans-serif;
+    text-align: justify;
+    color: white;
+    text-underline-offset: 2px;
+    line-height: 1.8;
+}
+
+.fuzzy-bubbles-regular {
+  font-family: "Semi Coder", "Segoe UI", "Trebuchet MS", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.card {
+            border-radius: 10px;
+        }
+        .card-body {
+            padding: 2rem;
+        }
+        .card-title {
+            margin-bottom: 1.5rem;
+        }
+        .btn-primary {
+            background-color: rgb(33, 37, 41) !important;
+            border: none !important;
+        }
+        .btn-primary:hover {
+            background-color: #f13a3a !important;
+            border: none !important;
+        }
+
+.blog-header {
+    background-color: #f8f9fa;
+    padding: 2rem 0;
+    margin-bottom: 2rem;
+}
+
+.featured-post {
+      background-color: rgb(2, 15, 41);
+      padding: 40px;
+      border-radius: 10px;
+      border: solid rgb(0, 232, 254) 1px;
+      overflow: hidden;
+    }
+
+    .featured-post img {
+      max-width: 100%;
+      border-radius: 10px;
+    }
+
+    .card {
+      border: none;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    .card-body {
+      padding: 20px;
+    }
+
+    .card-title {
+      font-weight: bold;
+    }
+
+    .blog-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .blog-header h1 {
+      font-size: 3rem;
+      font-weight: bold;
+    }
+
+    .blog-header p {
+      font-size: 1.25rem;
+      color: #6c757d;
+    }
+
+.route-container-grid {
+  display: flex;
+  flex-direction: row;
+  gap: 0px 10px;
+
+  width: 20%;
+
+}
+
+.text-divider {
+  margin-bottom: 1.5rem;
+}
+
+.img-blog-1 {
+  float: right;
+  width: 40%;
+  margin-left: 2rem;
+}

@@ -69,7 +69,10 @@ function Home() {
         <div className='products-link-menu-container'>
             <div className='products-link-menu__text-container'>
                 <p className='fuzzy-bubbles-bold products-link-menu__text'>Productos de calidad</p>
-                <p>Descubre la pureza y el aroma de los mejores granos de alta montaña, tostados artesanalmente para llevar una experiencia premium a tu taza.</p>
+                <p>
+                    Descubre los mejores componentes y periféricos para hacer tu experiencia de juego
+                    más cómoda trayendo la calidad en tus manos donde sea que estes.
+                </p>
                 <Link to="/productos" className='products-link-menu__button'>Catálogo</Link>
             </div>
             <div className='products-link-menu__img-container'>

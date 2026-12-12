@@ -9,7 +9,7 @@ function Carrito() {
     const [carrito, setCarrito] = useState(null);
     const [productosMap, setProductosMap] = useState(new Map());
     const [error, setError] = useState('');
-    const [cantidad, setCantidad] = useState(1);
+    const [procesandoCompra, setProcesandoCompra] = useState(false);
 
     useEffect(() => {
     const cargarDatos = async () => {
@@ -66,19 +66,46 @@ function Carrito() {
     };
     });
 
-    const totalCarrito = detallesConInfo.reduce((acc, item) => acc + (item.subtotal * cantidad), 0);
+    const totalCarrito = detallesConInfo.reduce((acc, item) => acc + item.subtotal, 0);
 
-    const cambiarCantidad = (id, cambio) => {
-        setProductosCarrito((productos) =>
-            productos.map((producto) =>
-                producto.id === id
-                    ? { ...producto, cantidad: Math.max(1, producto.cantidad + cambio) }
-                    : producto
-            )
-        );
-    };
+    const handleSubmit = async (event) => {
+        event.preventDefault();
+        setError('');
 
+        if (detallesConInfo.length === 0) {
+            setError('El carrito está vacío.');
+            return;
+        }
 
+        setProcesandoCompra(true);
+        try {
+            const response = await apiBoletas.post('/api/v2/msboleta/iniciar', {});
+            const { url, token } = response.data ?? {};
+
+            if (!url || !token) {
+                throw new Error('La API no devolvió los datos para iniciar el pago.');
+            }
+
+            const form = document.createElement('form');
+            form.method = 'POST';
+            form.action = url;
+
+            const tokenInput = document.createElement('input');
+            tokenInput.type = 'hidden';
+            tokenInput.name = 'token_ws';
+            tokenInput.value = token;
+
+            form.appendChild(tokenInput);
+            document.body.appendChild(form);
+            form.submit();
+
+        } catch (err) {
+            console.error('Error al iniciar el pago:', err);
+            setError('No se pudo iniciar el pago. Inténtalo nuevamente.');
+        } finally {
+            setProcesandoCompra(false);
+        }
+    }
 
     return (
         <div className="carrito-page">
@@ -126,11 +153,7 @@ function Carrito() {
                                             ${item.precio}
                                         </td>
                                         <td>
-                                            <div className='manage-amount-border'>
-                                                <button type="button" className='manage-amount-button-left' onClick={() => setCantidad((prev) => Math.max(1, prev - 1))}>-</button>
-                                                <input type="number" placeholder='1' value={cantidad} className='agregar-carrito__cantidad' onChange={(e) => setCantidad(Math.max(1, Number(e.target.value) || 1))}/>
-                                                <button type="button" className='manage-amount-button-right' onClick={() => setCantidad((prev) => prev + 1)}>+</button>
-                                            </div>
+                                            {item.cantidad}
                                         </td>
                                     </tr>
                                 ))}
@@ -154,9 +177,15 @@ function Carrito() {
                         </span>
                     </div>
 
-                    <Link className='fuzzy-bubbles-bold carrito-pay-btn' to={'/carrito/compraExitosa'}>
-                        PAGAR
-                    </Link>
+                    {error && <p role="alert">{error}</p>}
+                    <button
+                        type="button"
+                        onClick={handleSubmit}
+                        className="fuzzy-bubbles-bold carrito-pay-btn"
+                        disabled={procesandoCompra || detallesConInfo.length === 0}
+                    >
+                        {procesandoCompra ? 'PROCESANDO...' : 'PAGAR'}
+                    </button>
                 </div>
             </div>
         </div>

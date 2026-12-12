@@ -31,6 +31,7 @@ import VendedorHome from './pages/vendedor/vendedorHome'
 import VendedorProductos from './pages/vendedor/vendedorProductos'
 import Carrito from './pages/carrito/carrito'
 import CompraExitosa from './pages/carrito/compraExitosa'
+import PagoFallido from './pages/carrito/pagoFallido'
 import { RutaProtegida } from './auth/RutaProtegida'
 import AdminEditarProducto from './pages/administrador/adminHome/adminEditarProducto'
 import AdminEditarUsuario from './pages/administrador/adminHome/adminEditarUsuario'
@@ -55,6 +56,7 @@ function App() {
         <Route path="/productos" element={<Productos/>} />
         <Route path="/carrito" element={<Carrito/>} />
         <Route path="/carrito/compraExitosa" element={<CompraExitosa/>} />
+        <Route path="/carrito/pagoFallido" element={<PagoFallido/>} />
         
 
         {/* detalle de cada producto */}

@@ -61,7 +61,7 @@ function NavBar() {
                 >
                     <Offcanvas.Header closeButton closeVariant="white">
                         <Offcanvas.Title className="fuzzy-bubbles-bold offcanvas-title text-center w-100 mb-0">
-                            — <strong>Cat & Cup</strong> —
+                            <strong>Level-Up Gamer</strong>
                         </Offcanvas.Title>
                     </Offcanvas.Header>
                     <Offcanvas.Body>
@@ -93,7 +93,7 @@ function NavBar() {
                         </Nav>
                         <div className="mt-auto text-center">
                             <p className="fuzzy-bubbles-regular mb-0" style={{ opacity: 0.5, marginTop: '5rem', fontSize: '12px' }}>
-                                &copy; 2026 | Cat & Cup
+                                &copy; 2026 | Level-Up Gamer
                             </p>
                         </div>
                             {usuario && (

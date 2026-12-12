@@ -1,13 +1,15 @@
 .top-banner-container{
     width: 100%;
     height: 20vh;
+    overflow: hidden;
 }
 
 .top-banner__img{
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: center 55%;
+    scale: 1.2;
+    object-position: center;
 }
 
 .search-bar-container{
@@ -18,7 +20,10 @@
 
     padding: 1% 15%;
     
-    background-color: rgb(221, 221, 221);
+    background-color: rgb(2, 15, 41);
+
+    border-top: solid rgb(0, 232, 254) 2px;
+    border-bottom: solid rgb(0, 232, 254) 2px;
 }
 
 .search-bar{
@@ -71,10 +76,7 @@
 .sell-card{
     display: grid;
     grid-template-columns: 1fr;
-    border: 2px solid rgba(0, 0, 0, 0.237);
-
-
-
+    border: 2px solid rgb(0, 232, 254);
     overflow: hidden;
 
     height: 50vh;
@@ -83,12 +85,22 @@
     border-radius: 5px;
 }
 
+.sell-card-img-container {
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    background-color: white;
+    margin: 5%;
+    border-radius: 8px;
+
+}
+
 .sell-card__img{
-    width: 90px;
-    height: 180px;
-    object-fit: cover;
-    margin-top: 0;
-    place-self: center;
+    width: 250px;
+    height: auto;
+    scale: 1;
 }
 
 .sell-card__text{
@@ -100,7 +112,6 @@
     line-height: 1;
     margin: 0 7%;
     max-height: 3.5rem;
-    overflow: hidden;
 }
 
 .sell-card__button{
@@ -108,9 +119,15 @@
     text-decoration: none;
     place-self: center;
 
-    border: 2px solid rgb(241, 233, 229);
+    border: 2px solid rgb(0, 232, 254);
     border-radius: 2px;
-    background-color: rgba(254, 238, 231, 0.481);
+    background-color: white;
     width: 90%;
-    color: rgb(49, 42, 31);
+    color: black;
+    transition: ease-out 0.2s;
+}
+
+.sell-card__button:hover{
+    transition: ease-in 0.2s;
+    background-color: rgb(0, 232, 254);
 }

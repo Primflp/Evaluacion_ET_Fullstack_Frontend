@@ -5,11 +5,16 @@
     height: auto;
 
     margin-top: 2rem;
+    margin-bottom: 2rem;
 }
 
 .grid1-product-img-container{
     text-align: center;
-    margin-left: 5vw;
+    margin-left: 12vw;
+    background-color: white;
+    width: 40vw;
+
+    border-radius: 8px;
 }
 
     .grid1-product-img{

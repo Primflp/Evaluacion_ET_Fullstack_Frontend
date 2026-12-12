@@ -44,7 +44,7 @@ body.nosotros{
 
     background-color: rgb(255, 255, 255);
     color: #212529;
-    border: 3px solid rgb(33, 37, 41);
+    border: 3px solid rgb(2, 15, 41);
 }
 
 .info-card__title-container{
@@ -58,7 +58,7 @@ body.nosotros{
     padding-top: 1%;
     /* margin-bottom: 2%; */
     
-    background-color: rgb(33, 37, 41);
+    background-color: rgb(2, 15, 41);
 }
 
 .info-card__title{

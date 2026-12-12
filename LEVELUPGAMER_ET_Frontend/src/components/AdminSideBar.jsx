@@ -16,7 +16,7 @@ function SidebarAdmin() {
         <aside className="admin-sidebar">
             <div>
                 <div className="admin-sidebar__logo fuzzy-bubbles-bold">
-                    Cut & Cup
+                    Level-Up Gamer
                 </div>
 
                 <nav className="admin-sidebar__menu">

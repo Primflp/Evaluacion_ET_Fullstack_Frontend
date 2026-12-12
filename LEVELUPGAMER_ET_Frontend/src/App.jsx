@@ -33,6 +33,7 @@ import Carrito from './pages/carrito/carrito'
 import CompraExitosa from './pages/carrito/compraExitosa'
 import { RutaProtegida } from './auth/RutaProtegida'
 import AdminEditarProducto from './pages/administrador/adminHome/adminEditarProducto'
+import AdminEditarUsuario from './pages/administrador/adminHome/adminEditarUsuario'
 
 function App() {
   const [count, setCount] = useState(0)
@@ -84,6 +85,11 @@ function App() {
         <Route path="/admin/usuarios/crear" element={
           <RutaProtegida rolRequerido="ROLE_ADMIN">
             <AdminNuevoUsuario/>
+          </RutaProtegida>
+        } />
+        <Route path="/admin/usuarios/editar/:id" element={
+          <RutaProtegida rolRequerido="ROLE_ADMIN">
+            <AdminEditarUsuario/>
           </RutaProtegida>
         } />
         <Route path="/admin/productos/editar/:id" element={

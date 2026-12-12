@@ -76,7 +76,7 @@
 }
 
 .admin-header__btn-nuevo {
-    background-color: rgb(33, 37, 41);
+    background-color: rgb(2, 15, 41);
     color: white;
     padding: 0.7rem 1.8rem;
     text-decoration: none;
@@ -197,12 +197,12 @@
     width: 15vw;
     margin: 2rem auto 0 auto;
     padding: 0.8rem;
-    background-color: white;
-    border: 1px solid black;
+    background-color: rgb(2, 15, 41);
+    border: none;
     font-weight: bold;
     cursor: pointer;
 
     text-align: center;
     text-decoration: none;
-    color: black;
+    color: white;
 }

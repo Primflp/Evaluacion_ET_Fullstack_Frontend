@@ -43,12 +43,13 @@ function AdminUsuarios() {
                                 <th>ID</th>
                                 <th>Nombre</th>
                                 <th>Rol</th>
+                                <th>Acciones</th>
                             </tr>
                         </thead>
                         <tbody>
                             {usuarios.length === 0 ? (
                                 <tr>
-                                    <td colSpan="3">No hay usuarios registrados.</td>
+                                    <td colSpan="4">No hay usuarios registrados.</td>
                                 </tr>
                             ) : (
                                 usuarios.map((usuario) => (
@@ -56,6 +57,14 @@ function AdminUsuarios() {
                                         <td>#{usuario.idUsuario}</td>
                                         <td>{usuario.nombresUsuario}</td>
                                         <td>{usuario.rolUsuario}</td>
+                                        <td>
+                                            <Link
+                                                to={`/admin/usuarios/editar/${usuario.idUsuario}`}
+                                                className="admin-table__link-product"
+                                            >
+                                                Editar
+                                            </Link>
+                                        </td>
                                     </tr>
                                 ))
                             )}

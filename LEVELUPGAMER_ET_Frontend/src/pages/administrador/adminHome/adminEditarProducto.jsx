@@ -124,42 +124,6 @@ function AdminEditarProducto() {
 
                 {!cargando && productoActual && (
                     <div className="admin-edit-form-box">
-                        <Form noValidate>
-                            <h2 className="h5 mb-4">Datos actuales</h2>
-                            <Form.Group className="mb-3">
-                                <Form.Label>Nombre del producto</Form.Label>
-                                <Form.Control value={productoActual.nombreProducto ?? ''} readOnly />
-                            </Form.Group>
-
-                            <Form.Group className="mb-3">
-                                <Form.Label>Descripción</Form.Label>
-                                <Form.Control
-                                    as="textarea"
-                                    rows={3}
-                                    value={productoActual.descripcionProducto ?? ''}
-                                    readOnly
-                                />
-                            </Form.Group>
-
-                            <Form.Group className="mb-3">
-                                <Form.Label>Precio</Form.Label>
-                                <Form.Control value={productoActual.precioProducto ?? ''} readOnly />
-                            </Form.Group>
-
-                            <Form.Group className="mb-3">
-                                <Form.Label>Stock</Form.Label>
-                                <Form.Control value={productoActual.stockProducto ?? ''} readOnly />
-                            </Form.Group>
-
-                            <Form.Group className="mb-5">
-                                <Form.Label>Categoría</Form.Label>
-                                <Form.Control
-                                    value={productoActual.categoriaProducto?.nombreCategoriaProducto ?? 'Sin categoría'}
-                                    readOnly
-                                />
-                            </Form.Group>
-                        </Form>
-
                         <Form onSubmit={handleSubmit} noValidate>
                             <h2 className="h5 mb-4">Editar datos</h2>
                             <Form.Group className="mb-3">

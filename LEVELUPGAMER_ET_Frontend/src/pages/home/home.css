@@ -37,7 +37,7 @@ body{
     }
 
     .account-acceded-container{
-        top: 5vh;
+        top: 1vh;
         left: 0;
 
         padding: 0.7rem 1.5rem;
@@ -46,16 +46,17 @@ body{
         height: auto;
         width: auto;
 
-        background-color: rgb(143, 115, 96);
+        background-color: rgb(0, 232, 254);
 
         border-radius: 0 16px 16px 0;
+        border: solid rgb(2, 15, 41) 4px;
     }
 
         .account-acceded-container__text{
             display: block;
             margin: auto;
 
-            color: white;
+            color: rgb(2, 15, 41);
             font-size: 20px;
             
         }

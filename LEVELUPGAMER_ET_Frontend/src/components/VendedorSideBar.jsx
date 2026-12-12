@@ -14,7 +14,7 @@ function VendedorSideBar() {
     return (
         <aside className="admin-sidebar">
             <div>
-                <div className="admin-sidebar__logo fuzzy-bubbles-bold">Cut &amp; Cup</div>
+                <div className="admin-sidebar__logo fuzzy-bubbles-bold">Level-Up Gamer</div>
                 <nav className="admin-sidebar__menu" aria-label="Menú de vendedor">
                     <Link to="/vendedor/home" className="admin-sidebar__link">Inicio</Link>
                     <Link to="/vendedor/productos" className="admin-sidebar__link">Productos</Link>

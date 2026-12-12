@@ -5,7 +5,7 @@ import { obtenerImagenProducto } from '../../services/imagenes'
 
 import './productos.css'
 
-import Banner from '../../assets/img/publicidad-larga.png'
+import Banner from '../../assets/img/banner-productos.png'
 
 import SearchBar from '../../assets/img/search-icon.png'
 
@@ -72,16 +72,18 @@ function Productos(){
             {!cargando && !error && productos.length === 0 && <p>No hay productos disponibles.</p>}
             {productosFiltrados.map((producto) => (
                 <div className="sell-card" key={producto.idProducto}>
-                    <img
-                        src={obtenerImagenProducto(producto)}
-                        alt={producto.nombreProducto}
-                        className="sell-card__img"
-                        onError={(e) => {
-                            if (!e.currentTarget.src.endsWith('/productos/default.png')) {
-                                e.currentTarget.src = '/productos/default.png';
-                            }
-                        }}
-                    />
+                    <div className='sell-card-img-container'>
+                        <img
+                            src={obtenerImagenProducto(producto)}
+                            alt={producto.nombreProducto}
+                            className="sell-card__img"
+                            onError={(e) => {
+                                if (!e.currentTarget.src.endsWith('/productos/default.png')) {
+                                    e.currentTarget.src = '/productos/default.png';
+                                }
+                            }}
+                        />
+                    </div>
                     <p className='sell-card__text__name'>
                         {producto.nombreProducto} <br /> <br />
                     </p>

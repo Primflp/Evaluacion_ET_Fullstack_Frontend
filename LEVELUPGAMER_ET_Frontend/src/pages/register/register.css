@@ -9,6 +9,10 @@
     margin-bottom: 20vh;
 }
 
+.register-form-container .form-label {
+    color: white;
+}
+
 .register-form__button{
     display: block;
     margin-left: auto;

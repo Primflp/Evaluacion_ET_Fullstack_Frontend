@@ -118,10 +118,14 @@
   grid-column: 1 / -1;
 }
 
-.form-label {
+.editar-page .form-label {
   font-size: 0.8rem;
-  color: #4dd0e1;
+  color: white;
   margin-bottom: 0.45rem;
+}
+
+.color-text-cyan {
+  color: rgb(0, 232, 254);
 }
 
 .form-input {

@@ -59,7 +59,7 @@ function Productos(){
                 id="searchBar"
                 className="search-bar"
                 type="text"
-                placeholder="Buscar café"
+                placeholder="Buscar producto"
                 onKeyDown={filtrarProductos}
             />
             <img id="searchBarIcon" src={SearchBar} alt="" className="search-bar__icon"/>

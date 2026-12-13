@@ -49,11 +49,6 @@ function Nosotros(){
                 o en tus maratones nocturnas de juego. Te invitamos a explorar nuestro catálogo y descubrir 
                 un mundo de tecnología hecha a la medida de los verdaderos gamers.
                 </p>
-                <p className="info-card__text" style={{ marginTop: '15px' }}>
-                Queremos acompañarte en tus mañanas, en tus momentos de enfoque o en tus pausas de descanso. Te 
-                invamos a explorar nuestra selección y descubrir un mundo de sabores hechos a la medida de los 
-                verdaderos amantes del café.
-                </p>
             </div>
 
             <div className="info-card-container">

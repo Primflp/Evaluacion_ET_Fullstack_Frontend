@@ -8,7 +8,6 @@ const Perfil = () => {
   const usuario = {
     nombre: 'Alex Mercer',
     email: 'alex.mercer@ejemplo.com',
-    miembroDesde: 'Octubre 2025',
     direccion: 'Av. Tecnológica 404, Ciudad',
     avatar: 'https://upload.wikimedia.org/wikipedia/commons/e/e0/PlaceholderLC.png?utm_source=es.wikipedia.org&utm_campaign=index&utm_content=original'
   };
@@ -51,10 +50,6 @@ const Perfil = () => {
               <div className="dato-item">
                 <span className="dato-label">Correo electrónico</span>
                 <span className="dato-value">{usuario.email}</span>
-              </div>
-              <div className="dato-item">
-                <span className="dato-label">Miembro desde</span>
-                <span className="dato-value">{usuario.miembroDesde}</span>
               </div>
               <div className="dato-item dato-full">
                 <span className="dato-label">Dirección de envío</span>

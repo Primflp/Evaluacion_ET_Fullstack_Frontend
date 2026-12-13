@@ -129,8 +129,8 @@
     gap: 2rem;
     min-height: 80vh;
     padding: 3rem 2rem;
-    background-color: #eef0f2;
-    color: #212529;
+    background-color: rgb(2, 15, 41);
+    color: rgb(0, 232, 254);
     text-align: center;
 }
 

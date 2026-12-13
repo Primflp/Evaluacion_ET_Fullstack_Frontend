@@ -4,7 +4,7 @@ import Form from 'react-bootstrap/Form';
 import { useNavigate } from 'react-router-dom';
 import SidebarAdmin from '../../../components/AdminSideBar';
 import { REGIONES_CHILE } from '../../../components/regiones.js';
-import { validarRut } from '../../../cafeteria';
+import { validarRut } from '../../../Level-UpGamer';
 import './adminHome.css';
 import {apiUsuarios} from '../../../services/api'
 

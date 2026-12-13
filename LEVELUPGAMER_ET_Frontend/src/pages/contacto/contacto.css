@@ -6,6 +6,10 @@
     align-self: center;
 }
 
+.contacto-form-container .form-label {
+    color: white;
+}
+
 .contacto-form__button{
     text-decoration: none;
     color: white;

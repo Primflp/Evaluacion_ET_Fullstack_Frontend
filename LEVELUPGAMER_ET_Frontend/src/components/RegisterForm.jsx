@@ -4,7 +4,7 @@ import Form from 'react-bootstrap/Form';
 import Button from 'react-bootstrap/Button';
 import { useNavigate } from 'react-router-dom';
 import { REGIONES_CHILE } from './regiones';
-import { validarRut } from '../cafeteria';
+import { validarRut } from '../Level-UpGamer';
 import {apiUsuarios} from '../services/api'
 
 const initialForm = {

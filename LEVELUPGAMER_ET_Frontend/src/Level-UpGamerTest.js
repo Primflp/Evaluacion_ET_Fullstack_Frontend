@@ -6,7 +6,7 @@ import {
     verificarStock,
     validarRut,
     validarProducto,
-} from "./cafeteria";
+} from "./Level-UpGamer";
 
 describe('Validaciones de Inicio de Sesión (Login)', () => {
     // Test 1

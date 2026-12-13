@@ -6,6 +6,10 @@
     align-self: center;
 }
 
+.login-form-container .form-label {
+    color: white;
+}
+
 .login-form__button{
     text-decoration: none;
     color: white;

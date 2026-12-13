@@ -47,14 +47,13 @@ function Blogs(){
                         <div className="blog-title-content-container">
                             <h3>
                                 <Link to="/blogs/articulo2" className="blog-link__text">
-                                    Cómo elegir las piezas ideales para armar tu PC sin errores de compatibilidad.
+                                    Mejoras clave para acelerar tu PC y mantenerlo fresco sin cambiar todo el equipo.
                                 </Link>
                             </h3>
                             <p>
-                                Aqui te mostramos conocimiento que te sera útil cuando 
-                                no sabes que componentes elegir para arma tu computadora.
-                                Así como consejos importantes que te ayudaran a que
-                                el proceso de selección de componentes sea lo más cómodo posible.
+                                Aquí te damos recomendaciones claves para acelerar tu computadora, manteniendo
+                                la frescura junto a la compatibilidad adecuada para el correcto funcionamiento
+                                de tu equipo.
                             </p>
                         </div>               
                     </div>

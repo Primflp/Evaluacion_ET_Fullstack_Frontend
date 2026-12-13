@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import Form from 'react-bootstrap/Form';
 import { useNavigate } from 'react-router-dom';
 import SidebarAdmin from '../../../components/AdminSideBar';
-import { validarProducto } from '../../../cafeteria';
+import { validarProducto } from '../../../Level-UpGamer';
 import './adminHome.css';
 import { apiProductos, extraerLista } from '../../../services/api';
 

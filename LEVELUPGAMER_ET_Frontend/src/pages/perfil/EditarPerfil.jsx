@@ -79,7 +79,7 @@ const EditarPerfil = () => {
 
             <div className="form-grid">
               <div className="form-group">
-                <label className="form-label" htmlFor="nombre">Nombre completo</label>
+                <label className="color-text-cyan" htmlFor="nombre">Nombre completo</label>
                 <input
                   id="nombre"
                   type="text"
@@ -92,7 +92,7 @@ const EditarPerfil = () => {
               </div>
 
               <div className="form-group">
-                <label className="form-label" htmlFor="email">Correo electrónico</label>
+                <label className="color-text-cyan" htmlFor="email">Correo electrónico</label>
                 <input
                   id="email"
                   type="email"
@@ -105,7 +105,7 @@ const EditarPerfil = () => {
               </div>
 
               <div className="form-group">
-                <label className="form-label" htmlFor="telefono">Teléfono de contacto</label>
+                <label className="color-text-cyan" htmlFor="telefono">Teléfono de contacto</label>
                 <input
                   id="telefono"
                   type="tel"
@@ -117,7 +117,7 @@ const EditarPerfil = () => {
               </div>
 
               <div className="form-group form-full">
-                <label className="form-label" htmlFor="direccion">Dirección principal de envío</label>
+                <label className="color-text-cyan" htmlFor="direccion">Dirección principal de envío</label>
                 <input
                   id="direccion"
                   type="text"
@@ -138,7 +138,7 @@ const EditarPerfil = () => {
 
           <div className="seguridad-grid">
             <div className="form-group">
-              <label className="form-label" htmlFor="passwordActual">Contraseña actual</label>
+              <label className="color-text-cyan" htmlFor="passwordActual">Contraseña actual</label>
               <input
                 id="passwordActual"
                 type="password"
@@ -151,7 +151,7 @@ const EditarPerfil = () => {
             </div>
 
             <div className="form-group">
-              <label className="form-label" htmlFor="passwordNueva">Nueva contraseña</label>
+              <label className="color-text-cyan" htmlFor="passwordNueva">Nueva contraseña</label>
               <input
                 id="passwordNueva"
                 type="password"
@@ -164,7 +164,7 @@ const EditarPerfil = () => {
             </div>
 
             <div className="form-group">
-              <label className="form-label" htmlFor="confirmarPassword">Confirmar nueva contraseña</label>
+              <label className="color-text-cyan" htmlFor="confirmarPassword">Confirmar nueva contraseña</label>
               <input
                 id="confirmarPassword"
                 type="password"

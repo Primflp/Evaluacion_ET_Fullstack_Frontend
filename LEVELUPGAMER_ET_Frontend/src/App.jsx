@@ -19,6 +19,8 @@ import Articulo2 from './pages/blogs/articulos/Articulo2'
 import Contacto from './pages/contacto/contacto'
 import Productos from './pages/productos/productos'
 import Detalle from './pages/productos/detalleProductos/detalle'
+import Perfil from './pages/perfil/Perfil'
+import EditarPerfil from './pages/perfil/EditarPerfil'
 
 // administrador
 
@@ -57,6 +59,8 @@ function App() {
         <Route path="/carrito" element={<Carrito/>} />
         <Route path="/carrito/compraExitosa" element={<CompraExitosa/>} />
         <Route path="/carrito/pagoFallido" element={<PagoFallido/>} />
+        <Route path="/perfil" element={<Perfil/>} />
+        <Route path="/editar-perfil" element={<EditarPerfil/>} />
         
 
         {/* detalle de cada producto */}
@@ -111,6 +115,13 @@ function App() {
             <VendedorProductos/>
           </RutaProtegida>
           } />
+
+        {/* Cliente */}
+        {/* <Route path="/perfil" element={
+          <RutaProtegida rolRequerido="ROLE_CLIENTE">
+            <Perfil/>
+          </RutaProtegida>
+          } /> */}
         
       </Routes>
       <Footer/>

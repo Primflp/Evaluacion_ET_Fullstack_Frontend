@@ -1,16 +1,17 @@
-import React, { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { apiUsuarios } from '../../services/api';
 import './EditarPerfil.css';
 
 const EditarPerfil = () => {
   const navigate = useNavigate();
 
+  const [usuarioActual, setUsuarioActual] = useState(null);
   const [formData, setFormData] = useState({
-    nombre: 'Alex Mercer',
-    rol: 'Entusiasta de Hardware',
-    email: 'alex.mercer@ejemplo.com',
-    telefono: '+56 9 1234 5678',
-    direccion: 'Av. Tecnológica 404, Ciudad',
+    nombre: '',
+    email: '',
+    telefono: '',
+    direccion: '',
     avatar: 'https://upload.wikimedia.org/wikipedia/commons/e/e0/PlaceholderLC.png?utm_source=es.wikipedia.org&utm_campaign=index&utm_content=original',
     passwordActual: '',
     passwordNueva: '',
@@ -18,6 +19,45 @@ const EditarPerfil = () => {
   });
 
   const [mensaje, setMensaje] = useState('');
+  const [cargando, setCargando] = useState(true);
+  const [guardando, setGuardando] = useState(false);
+
+  useEffect(() => {
+    const cargarUsuario = async () => {
+      try {
+        const usuarioGuardado = JSON.parse(localStorage.getItem('usuario') || 'null');
+        const idUsuario = usuarioGuardado?.idUsuario;
+
+        if (!idUsuario) {
+          setMensaje('Inicia sesión para editar tu perfil.');
+          return;
+        }
+
+        const respuesta = await apiUsuarios.get(`/api/v2/usuario/buscarporid/${idUsuario}`);
+        const usuario = respuesta.data;
+
+        if (!usuario) {
+          throw new Error('No se encontró el usuario solicitado.');
+        }
+        
+        setUsuarioActual(usuario);
+        setFormData((prev) => ({
+          ...prev,
+          nombre: `${usuario.nombresUsuario ?? ''} ${usuario.apellidosUsuario ?? ''}`.trim(),
+          email: usuario.correoUsuario ?? '',
+          telefono: usuario.telefonoUsuario ?? '',
+          direccion: usuario.direccionUsuario ?? ''
+        }));
+      } catch (err) {
+        console.error('Error al cargar los datos del usuario:', err);
+        setMensaje('No se pudo cargar el usuario.');
+      } finally {
+        setCargando(false);
+      }
+    };
+
+    cargarUsuario();
+  }, []);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -38,19 +78,81 @@ const EditarPerfil = () => {
     }
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    if (formData.passwordNueva && formData.passwordNueva !== formData.confirmarPassword) {
-      setMensaje('Error: Las contraseñas nuevas no coinciden.');
-      return;
+
+    if (!usuarioActual) return;
+
+    if (formData.passwordNueva || formData.confirmarPassword || formData.passwordActual) {
+      if (!formData.passwordActual) {
+        setMensaje('Error: Debes ingresar tu contraseña actual.');
+        return;
+      }
+      if (formData.passwordActual !== usuarioActual.contrasenaUsuario) {
+        setMensaje('Error: La contraseña actual no es correcta.');
+        return;
+      }
+      if (!formData.passwordNueva) {
+        setMensaje('Error: Debes ingresar una nueva contraseña.');
+        return;
+      }
+      if (formData.passwordNueva !== formData.confirmarPassword) {
+        setMensaje('Error: Las contraseñas nuevas no coinciden.');
+        return;
+      }
     }
-    setMensaje('Cambios guardados correctamente.');
-    setTimeout(() => setMensaje(''), 4000);
+    
+    const nombreCompleto = formData.nombre.trim();
+    const [nombresUsuario, ...restoApellidos] = nombreCompleto.split(/\s+/);
+    const apellidosUsuario = restoApellidos.join(' ');
+
+    setGuardando(true);
+    setMensaje('');
+
+    try {
+      const idUsuario = usuarioActual.idUsuario;
+      await apiUsuarios.put(`/api/v2/usuario/actualizar/${idUsuario}`, {
+        runUsuario: usuarioActual.runUsuario ?? '',
+        nombresUsuario: nombresUsuario || '',
+        apellidosUsuario,
+        correoUsuario: formData.email.trim(),
+        fechaNacimientoUsuario: usuarioActual.fechaNacimientoUsuario ?? null,
+        direccionUsuario: formData.direccion.trim(),
+        telefonoUsuario: formData.telefono.trim(),
+        contrasenaUsuario: formData.passwordNueva || usuarioActual.contrasenaUsuario,
+        rolUsuario: usuarioActual.rolUsuario ?? '',
+        estadoCuentaUsuario: usuarioActual.estadoCuentaUsuario ?? 'ACTIVA'
+      });
+
+      const usuarioLocal = JSON.parse(localStorage.getItem('usuario') || 'null');
+      if (usuarioLocal) {
+        localStorage.setItem('usuario', JSON.stringify({
+          ...usuarioLocal,
+          correoUsuario: formData.email.trim(),
+          nombresUsuario: nombresUsuario || '',
+          apellidosUsuario
+        }));
+      }
+
+      setMensaje('Cambios guardados correctamente.');
+      setFormData((prev) => ({
+        ...prev,
+        passwordActual: '',
+        passwordNueva: '',
+        confirmarPassword: ''
+      }));
+    } catch (err) {
+      console.error('Error al actualizar el usuario:', err);
+      setMensaje('No se pudieron guardar los cambios.');
+    } finally {
+      setGuardando(false);
+    }
   };
 
   return (
     <div className="editar-page">
       <form className="editar-wrapper" onSubmit={handleSubmit}>
+        {cargando && <p>Cargando datos del perfil...</p>}
         <div className="editar-top">
           <div className="avatar-box">
             <div className="avatar-frame">
@@ -59,7 +161,6 @@ const EditarPerfil = () => {
 
           </div>
 
-          {/* Bloque Derecho: Formulario de datos */}
           <div className="form-box">
             <div className="form-header">
               <div>
@@ -131,7 +232,6 @@ const EditarPerfil = () => {
           </div>
         </div>
 
-        {/* Fila inferior: Seguridad y botones de acción */}
         <div className="seguridad-box">
           <h2 className="seguridad-title">Cambiar contraseña (opcional)</h2>
           <hr className="editar-divider" />
@@ -187,8 +287,8 @@ const EditarPerfil = () => {
               >
                 Cancelar
               </button>
-              <button type="submit" className="btn-outline btn-primary">
-                Guardar cambios
+              <button type="submit" className="btn-outline btn-primary" disabled={cargando || guardando}>
+                {guardando ? 'Guardando...' : 'Guardar cambios'}
               </button>
             </div>
           </div>
